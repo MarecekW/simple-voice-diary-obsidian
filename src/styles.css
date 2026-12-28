@@ -1,0 +1,575 @@
+/* The variables at the top of the built file are the diary's own colours. */
+.svd-card,
+.svd-pill {
+  --svd-face: var(--svd-card);
+  --svd-text: var(--svd-ink);
+  --svd-faint: var(--svd-muted);
+}
+.svd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 2px solid var(--svd-edge, var(--svd-border));
+  border-radius: 6px;
+  background: var(--svd-face);
+  color: var(--svd-text);
+  font-family: var(--font-interface);
+  font-size: 15px;
+  line-height: 1.35;
+  animation: svd-in 180ms ease-out;
+  transition:
+    background-color 200ms,
+    border-color 200ms,
+    color 200ms;
+}
+.svd-card:not([data-color=""]) {
+  --svd-edge: var(--svd-face);
+}
+.svd-card[data-mark="playing"] {
+  --svd-edge: var(--svd-ok);
+}
+.svd-card[data-mark="paused"] {
+  --svd-edge: var(--svd-accent);
+}
+@keyframes svd-in {
+  from {
+    opacity: 0;
+  }
+}
+.svd-head,
+.svd-foot,
+.svd-line,
+.svd-tags,
+.svd-bars {
+  display: flex;
+  align-items: center;
+}
+.svd-head,
+.svd-foot {
+  gap: 12px;
+}
+.svd-middle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.svd-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.svd-bars {
+  gap: 3px;
+  height: 20px;
+}
+.svd-bars span {
+  width: 3px;
+  height: calc(var(--svd-height) * 18px);
+  border-radius: 1px;
+  background: var(--svd-faint);
+}
+.svd-line {
+  gap: 6px;
+  min-height: 20px;
+  overflow: hidden;
+  color: var(--svd-faint);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.svd-line > * {
+  animation: svd-in 180ms ease-out;
+}
+.svd-message {
+  line-height: 1.25;
+  white-space: normal;
+}
+.svd-when,
+.svd-foot,
+.svd-picker-time,
+.svd-picker-length {
+  font-variant-numeric: tabular-nums;
+}
+.svd-tags {
+  gap: 6px;
+  overflow: hidden;
+}
+.svd-pill {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--svd-face);
+  color: var(--svd-text);
+  font-size: 12px;
+}
+.svd-pill[data-color=""] {
+  --svd-face: var(--svd-sunken);
+}
+/* On a coloured card the colour is the card's: its tags are plain. */
+.svd-card:not([data-color=""]) .svd-pill {
+  --svd-face: var(--svd-card);
+  --svd-text: var(--svd-ink);
+}
+.svd-note {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The keys, hard as in the app. */
+.svd button.svd-key {
+  --svd-key-face: var(--svd-accent);
+  --svd-key-edge: var(--svd-accent-edge);
+  --svd-key-ink: var(--svd-on-accent);
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  width: 52px;
+  height: 44px;
+  padding: 0 0 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--svd-key-ink);
+  cursor: var(--cursor);
+}
+/* The wall stands still, from below the face's top edge: the face sinks into it. */
+.svd-key::before {
+  position: absolute;
+  inset: 3px 0 0;
+  border-radius: 6px;
+  background: var(--svd-key-edge);
+  content: "";
+  transition: background-color 150ms;
+}
+.svd-face {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--svd-key-edge);
+  border-radius: 6px;
+  background: var(--svd-key-face);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    transform 70ms;
+}
+.svd button.svd-key[data-key="again"],
+.svd button.svd-key[data-key="none"] {
+  --svd-key-face: var(--svd-sunken);
+  --svd-key-edge: var(--svd-wall-edge);
+  --svd-key-ink: var(--svd-ink);
+}
+.svd button.svd-key[data-key="none"] {
+  --svd-key-ink: var(--svd-wall-edge);
+  cursor: default;
+}
+.svd-key:not([data-key="none"]):active .svd-face {
+  transform: translateY(2px);
+}
+.svd-key svg {
+  width: 22px;
+  height: 22px;
+  animation: svd-in 150ms ease-out;
+}
+.svd-key[data-key="play"] svg,
+.svd-key[data-key="none"] svg,
+.svd-key[data-key="pause"] svg {
+  fill: currentColor;
+}
+.svd button.svd-more {
+  flex: none;
+  align-self: flex-start;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--svd-faint, var(--text-muted));
+}
+.svd-card button.svd-more {
+  margin: -6px -8px 0 0;
+}
+/* In line with the dots of the cards under it. */
+.svd-many-head button.svd-more {
+  margin-right: 4px;
+}
+.svd button.svd-speed {
+  flex: none;
+  width: 48px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--svd-border);
+  border-radius: 4px;
+  background: var(--svd-sunken);
+  box-shadow: none;
+  color: var(--svd-ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.svd-card:not([data-color=""]) button.svd-speed {
+  background: var(--svd-card);
+}
+/* A finger needs more than a pointer. */
+.is-mobile .svd button.svd-more {
+  width: 44px;
+  height: 44px;
+}
+.is-mobile .svd-card button.svd-more {
+  margin: -8px -10px 0 0;
+}
+.is-mobile .svd-many-head button.svd-more {
+  margin-right: 2px;
+}
+.is-mobile .svd button.svd-speed {
+  height: 34px;
+}
+.svd button:focus-visible,
+.svd-track:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--svd-text, var(--svd-ink));
+  outline-offset: 2px;
+}
+
+.svd-foot {
+  font-size: 13px;
+}
+.svd-now {
+  flex: none;
+  min-width: 34px;
+}
+.svd-total {
+  flex: none;
+  color: var(--svd-faint);
+}
+.svd-track {
+  --svd-on: var(--svd-accent);
+  --svd-off: color-mix(in srgb, var(--svd-text) 20%, transparent);
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+}
+.svd-card:not([data-color=""]) .svd-track {
+  --svd-on: var(--svd-text);
+}
+.svd-track::before {
+  position: absolute;
+  inset: 6px 0;
+  background: linear-gradient(
+    to right,
+    var(--svd-on) calc(var(--svd-at, 0) * 100%),
+    var(--svd-off) calc(var(--svd-at, 0) * 100%)
+  );
+  content: "";
+  mask: repeating-linear-gradient(to right, #000 0 calc(2.5% - 2px), transparent 0 2.5%);
+}
+.svd-track input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: var(--cursor);
+  opacity: 0;
+}
+.svd-track input[type="range"]:disabled {
+  cursor: default;
+}
+
+.svd-many,
+.svd-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* Two blocks in a row stand as far apart as two cards. */
+.svd-many {
+  margin-bottom: 8px;
+}
+.svd-rows:empty {
+  display: none;
+}
+.svd-many-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.svd button.svd-show-more {
+  align-self: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--svd-border);
+  border-radius: 4px;
+  background: var(--svd-sunken);
+  box-shadow: none;
+  color: var(--svd-ink);
+}
+.is-mobile .svd button.svd-show-more {
+  height: 40px;
+}
+.svd-says {
+  padding: 14px 16px;
+  border: 1px dashed var(--svd-wall-edge);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 15px;
+  animation: svd-in 180ms ease-out;
+}
+.svd-told {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+/* Above the table of lines, it is the table's own first line. */
+.svd-says:has(.svd-lines) .svd-told {
+  justify-content: flex-start;
+  text-align: left;
+}
+.svd button.svd-info {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--text-muted);
+}
+.svd button.svd-info:hover,
+.svd button.svd-info[aria-expanded="true"] {
+  color: var(--text-normal);
+}
+/* A finger's size, in the room of a pointer's. */
+.is-mobile .svd button.svd-info {
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px -8px;
+}
+.svd-told-more {
+  max-width: 480px;
+  margin: 8px auto 0;
+  font-size: var(--font-ui-small);
+  text-align: center;
+  text-wrap: balance;
+  animation: svd-in 180ms ease-out;
+}
+
+/* Obsidian frames a block under the pointer as something to type in; this one has its own keys. */
+.markdown-source-view.mod-cm6
+  .cm-embed-block.cm-preview-code-block:has(.svd):hover {
+  overflow: visible;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Obsidian's own key for editing a block would lie over the menu: it goes above the card. */
+.cm-preview-code-block:has(.svd) > .embed-actions {
+  top: calc(-1 * var(--size-4-8));
+}
+
+.svd-picker .suggestion-item {
+  padding: 0;
+  background: none;
+}
+.svd-picker-day {
+  padding: 12px 12px 4px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+}
+.svd-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+.svd-picker .suggestion-item.is-selected .svd-picker-row {
+  background: var(--background-modifier-hover);
+}
+.svd-picker-time,
+.svd-picker-length {
+  flex: none;
+  min-width: 40px;
+  color: var(--text-muted);
+}
+.svd-picker-length {
+  text-align: right;
+}
+.svd-picker-middle {
+  flex: 1;
+  min-width: 0;
+}
+.svd-picker-note {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.svd-picker .svd-tags {
+  max-width: 40%;
+}
+.svd-progress {
+  width: 100%;
+  accent-color: var(--svd-accent);
+}
+
+.svd-failure {
+  color: var(--text-error);
+}
+/* In the settings the look is Obsidian's, whatever the theme. */
+.svd-code {
+  padding: 2px 6px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-small);
+}
+pre.svd-code {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  user-select: text;
+}
+.svd-lines {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 14px;
+  align-items: baseline;
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.svd-lines dt,
+.svd-lines dd {
+  margin: 0;
+}
+.setting-item.svd-how {
+  flex-flow: row wrap;
+}
+.svd-how > .setting-item-info {
+  flex: 1 1 0;
+}
+.svd-how > .setting-item-control {
+  flex: none;
+}
+.svd-how .setting-item-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.svd-how-icon {
+  display: flex;
+  color: var(--text-accent);
+}
+.svd-how-under {
+  flex-basis: 100%;
+}
+/* There Obsidian puts what is pressed under the text: first the block, then its button. */
+.is-phone .setting-item.svd-how {
+  flex-flow: column;
+}
+.is-phone .svd-how > .setting-item-info {
+  flex: none;
+}
+.is-phone .svd-how > .setting-item-control {
+  order: 1;
+}
+.is-phone .svd-how-under {
+  flex-basis: auto;
+  width: 100%;
+}
+.svd-choice-setting {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+.svd-choice {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+/* As wide for either of its words. */
+button.svd-copy-block {
+  min-width: 96px;
+}
+.svd-choice label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 2px solid var(--background-modifier-border);
+  border-radius: 8px;
+  text-align: left;
+  cursor: var(--cursor);
+  transition:
+    border-color 150ms,
+    background-color 150ms;
+}
+/* There Obsidian makes every input as wide as a text field. */
+.is-phone .svd .svd-choice input[type="radio"] {
+  width: var(--checkbox-size);
+}
+.svd-choice label:has(:checked) {
+  border-color: var(--svd-accent);
+  background: color-mix(in srgb, var(--svd-accent) 10%, transparent);
+}
+.svd-choice-desc {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+.svd-choice-size {
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+}
+
+
+/* It guards the note from the start, but most copies are done before it needs to be seen. */
+.modal-container:has(.svd-progress) {
+  animation: svd-in 150ms ease-out 300ms backwards;
+}
+.modal-container:has(.svd-progress) > .modal {
+  animation: svd-unseen 300ms;
+}
+@keyframes svd-unseen {
+  from,
+  to {
+    pointer-events: none;
+  }
+}
+/* A press beside it, or the second of a double click, is not a wish to cancel. */
+.modal-container:has(.svd-progress) > .modal-bg {
+  pointer-events: none;
+}
+.svd-copying {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svd-card,
+  .svd-card *,
+  .svd-says,
+  .svd-told-more,
+  .svd-choice label,
+  .modal-container:has(.svd-progress) {
+    animation: none;
+    transition: none;
+  }
+}

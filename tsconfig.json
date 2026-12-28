@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "types": ["node"],
+    "paths": {
+      "@repo/core": [
+        "./node_modules/simple-voice-diary/packages/core/src/index.ts"
+      ],
+      "@repo/api-client": [
+        "./node_modules/simple-voice-diary/packages/api-client/src/index.ts"
+      ],
+      "@diary/server.json": [
+        "./node_modules/simple-voice-diary/apps/server/package.json"
+      ]
+    }
+  },
+  "include": ["src", "tests", "vitest.config.ts"]
+}

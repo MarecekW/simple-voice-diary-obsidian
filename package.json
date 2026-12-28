@@ -1,0 +1,32 @@
+{
+  "name": "simple-voice-diary-integration",
+  "version": "0.1.0",
+  "description": "An Obsidian plugin that finds, shows and plays the voice notes of a self-hosted Simple Voice Diary.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "format": "prettier --write .",
+    "version:bump": "node scripts/version.mjs",
+    "check": "prettier --check . && node scripts/version.mjs check && eslint . --max-warnings 0 && tsc --noEmit && vitest run && node scripts/build.mjs && node scripts/check-release.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^24.19.5",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "fake-indexeddb": "^6.2.9",
+    "obsidian": "^1.16.0",
+    "openapi-fetch": "^0.17.0",
+    "prettier": "^3.10.3",
+    "simple-voice-diary": "https://github.com/MarecekW/simple-voice-diary/archive/refs/tags/v0.1.10.tar.gz",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

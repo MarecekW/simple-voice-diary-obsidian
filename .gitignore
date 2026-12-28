@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+# What the test server and Obsidian write
+/.dev/
+/demo-vault/.obsidian/plugins/
+/demo-vault/.obsidian/workspace*.json
+/main.js
+/styles.css

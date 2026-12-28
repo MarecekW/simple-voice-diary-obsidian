@@ -1,0 +1,10 @@
+{
+  "id": "simple-voice-diary-integration",
+  "name": "Simple Voice Diary Integration",
+  "version": "0.1.0",
+  "minAppVersion": "1.16.2",
+  "description": "Show and play the voice notes of your own Simple Voice Diary server in your notes.",
+  "author": "MarecekW",
+  "authorUrl": "https://github.com/MarecekW",
+  "isDesktopOnly": false
+}
