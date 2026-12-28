@@ -9,10 +9,13 @@ A plugin for [Obsidian](https://obsidian.md) and your own [Simple Voice Diary](h
 
 <br/>
 
-<a href="https://github.com/MarecekW/simple-voice-diary-obsidian/releases/latest">
-  <img alt="Download latest" src="https://img.shields.io/github/v/release/MarecekW/simple-voice-diary-obsidian?style=for-the-badge&label=Download&color=d97706" />
+<a href="https://community.obsidian.md/plugins/simple-voice-diary-integration">
+  <img alt="Add to Obsidian" src="https://img.shields.io/badge/Add_to_Obsidian-7c3aed?style=for-the-badge&logo=obsidian&logoColor=white" width="230" />
 </a>
-&nbsp;
+
+<br/>
+<br/>
+
 <img alt="Obsidian 1.16.2+" src="https://img.shields.io/badge/Obsidian-1.16.2%2B-6c4fc4?style=for-the-badge" />
 &nbsp;
 <img alt="Server 0.1.10+" src="https://img.shields.io/badge/Server-0.1.10%2B-1d63ed?style=for-the-badge" />
@@ -22,9 +25,7 @@ A plugin for [Obsidian](https://obsidian.md) and your own [Simple Voice Diary](h
 <br/>
 <br/>
 
-<img src="docs/screenshots/mac-day.png" alt="A daily note on a Mac with the day's voice notes in it, one of them playing" height="420" />
-&nbsp;
-<img src="docs/screenshots/phone-day.png" alt="The same daily note on an Android phone" height="420" />
+<img src="docs/screenshots/day.png" alt="A daily note with the day's voice notes in it, one of them playing, on a Mac and on an Android phone" width="640" />
 
 </div>
 
@@ -43,23 +44,17 @@ A plugin for [Obsidian](https://obsidian.md) and your own [Simple Voice Diary](h
 | 🎨  | **Looks like the app**: the same cards, colours and tags                                                           |
 | 🔒  | **Read-only**: the plugin can never change or delete anything in your diary                                        |
 
-<div align="center">
-  <img src="docs/screenshots/mac-dashboard.png" alt="A dashboard note: all voice notes tagged music, and those of the last 7 days" width="640" />
-  <br/><br/>
-  <img src="docs/screenshots/mac-search.png" alt="Searching for a voice note to insert" width="640" />
-</div>
-
 <br/>
 
 ## 📦 Installing
 
-You need **your own Simple Voice Diary server**, version 0.1.10 or newer, and an account on it. You record with the diary's [own apps](https://github.com/MarecekW/simple-voice-diary#-installing-the-apps); the plugin shows and plays what is there.
+You need **your own Simple Voice Diary server**, version 0.1.10 or newer, and an account on it. You record with the diary's [own apps](https://github.com/MarecekW/simple-voice-diary#-installing-the-apps), and the plugin shows and plays what is there.
 
-Install it from Obsidian's community plugins, once it is listed there. Until then:
+1. Open [**Simple Voice Diary Integration**](https://community.obsidian.md/plugins/simple-voice-diary-integration) and press **Add to Obsidian**, or search for "Simple Voice Diary" in Obsidian's settings, under Community plugins.
+2. Install it and switch it on.
+3. [Sign in](#-signing-in) in the plugin's settings.
 
-1. Download `main.js`, `manifest.json` and `styles.css` from the [**latest release**](https://github.com/MarecekW/simple-voice-diary-obsidian/releases/latest).
-2. Put them into `.obsidian/plugins/simple-voice-diary-integration/` in your vault.
-3. Switch the plugin on in Obsidian's settings, under Community plugins.
+Obsidian offers new versions there too. To install by hand instead, put `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/MarecekW/simple-voice-diary-obsidian/releases/latest) into `.obsidian/plugins/simple-voice-diary-integration/` in your vault.
 
 It needs Obsidian 1.16.2 or newer. It is tested on macOS and Android. Windows, Linux, iPhone and iPad should work but are not tested.
 
@@ -112,7 +107,12 @@ The commands below are in Obsidian's command palette: `Cmd+P` on a Mac, `Ctrl+P`
 
   The newest come first, 20 at a time. The command **Insert list of voice notes** puts in a block to start from.
 
+  <img src="docs/screenshots/mac-dashboard.png" alt="A dashboard note: all voice notes tagged music, and those of the last 7 days" width="400" />
+
 - **One voice note anywhere.** The command **Insert voice note** searches titles, descriptions, tags and dates. The title, time, tags and description (called Note in the app) are saved in your note as text, so you can read them without the plugin and without the server.
+
+  <img src="docs/screenshots/mac-search.png" alt="Searching for a voice note to insert" width="400" />
+
 - **Play from the server, or copy into the vault.** Choose in the plugin's settings what **Insert voice note** does.
   - A voice note played from the server goes on playing when you open another note. The command **Pause or continue** works from anywhere.
   - A copied recording is an ordinary attachment and plays with the plugin off. Ten minutes a day come to about 1.8 GB a year (Hi-Fi: about 5 GB), so by default nothing is copied.
@@ -168,4 +168,4 @@ The code it shares with the diary (the search, the dates, the colours, the types
 
 ## 📜 License
 
-Released under the [MIT](LICENSE) license. Obsidian is a trademark of its owner; this plugin is not made by them.
+Released under the [MIT](LICENSE) license. Obsidian is a trademark of its owner. This plugin is not made by them.
