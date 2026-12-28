@@ -71,7 +71,6 @@ const carried = () =>
 
 const README_MINIMUMS = {
   "README.md": /(It needs Obsidian )(\d+\.\d+\.\d+)( or newer)/,
-  "README.md's badge": /(badge\/Obsidian-)(\d+\.\d+\.\d+)(%2B)/,
 };
 const MINIMUM = [
   json(

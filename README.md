@@ -10,13 +10,8 @@ A plugin for [Obsidian](https://obsidian.md) and your own [Simple Voice Diary](h
 <br/>
 
 <a href="https://community.obsidian.md/plugins/simple-voice-diary-integration">
-  <img alt="Add to Obsidian" src="https://img.shields.io/badge/Add_to_Obsidian-7c3aed?style=for-the-badge&logo=obsidian&logoColor=white" width="230" />
+  <img alt="Add to Obsidian" src="https://img.shields.io/badge/Add_to_Obsidian-7c3aed?style=for-the-badge&logo=obsidian&logoColor=white" />
 </a>
-
-<br/>
-<br/>
-
-<img alt="Obsidian 1.16.2+" src="https://img.shields.io/badge/Obsidian-1.16.2%2B-6c4fc4?style=for-the-badge" />
 &nbsp;
 <img alt="Server 0.1.10+" src="https://img.shields.io/badge/Server-0.1.10%2B-1d63ed?style=for-the-badge" />
 &nbsp;
