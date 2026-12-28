@@ -117,11 +117,18 @@ function check() {
   return wrong;
 }
 
+const git = (...args) =>
+  execFileSync("git", args, { cwd: ROOT, encoding: "utf8" });
+// Asked of GitHub: it makes the tag, and this copy may not have fetched it.
 const isReleased = (version) =>
-  execFileSync("git", ["tag", "--list", version], {
-    cwd: ROOT,
-    encoding: "utf8",
-  }).trim() !== "";
+  git("ls-remote", "origin", `refs/tags/${version}`).trim() !== "";
+/** Merged is as good as released: the tag comes only when GitHub has built it. */
+const isMerged = (version) => {
+  git("fetch", "--quiet", "origin", "main");
+  return (
+    JSON.parse(git("show", "FETCH_HEAD:manifest.json")).version === version
+  );
+};
 
 function set(version, minObsidian = minimum()) {
   for (const value of [version, minObsidian])
@@ -129,6 +136,8 @@ function set(version, minObsidian = minimum()) {
       throw new Error(`"${value ?? ""}" is not x.y.z${USAGE}`);
   if (isReleased(version)) throw new Error(`${version} is released already`);
   const replaced = current();
+  // Before anything is written: without a connection nothing may change.
+  const keepsReplaced = isReleased(replaced) || isMerged(replaced);
   console.log(`${replaced} → ${version}\n`);
   for (const [places, value] of [
     [PLACES, version],
@@ -142,14 +151,16 @@ function set(version, minObsidian = minimum()) {
       );
       console.log(`  ✓ ${place.label} (${old} → ${value})`);
     }
-  if (replaced !== version && !isReleased(replaced)) {
+  if (replaced !== version && !keepsReplaced) {
     const versions = JSON.parse(text("versions.json"));
     delete versions[replaced];
     writeFileSync(
       resolve(ROOT, "versions.json"),
       JSON.stringify(versions, null, 2) + "\n",
     );
-    console.log(`  ✓ versions.json (${replaced} taken out: it has no tag)`);
+    console.log(
+      `  ✓ versions.json (${replaced} taken out: it was never released)`,
+    );
   }
   const wrong = check();
   if (wrong.length > 0)
@@ -158,7 +169,7 @@ function set(version, minObsidian = minimum()) {
 Oldest Obsidian: ${minObsidian} (--min-obsidian=<x.y.z> changes it)
 Oldest server:   ${read(SERVER[0])} (written by hand in README.md, its badge and src/texts.ts)
 The diary's code it carries is ${carried()}: a server that asks for newer apps refuses the plugin.
-Commit all of it together. The release is the tag ${version} on that commit.`);
+Commit all of it together. Merged into main, it is released as ${version}.`);
 }
 
 function bump(kind, minObsidian) {

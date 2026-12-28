@@ -155,7 +155,7 @@ The code it shares with the diary (the search, the dates, the colours, the types
 
 `demo-vault/` is a small vault of invented notes: `npm run build -- demo-vault/.obsidian/plugins/simple-voice-diary-integration` puts the plugin into it. `node scripts/demo-server.mjs` runs a server with the entries they show. It needs ffmpeg, and the diary's repository beside this one with its server built (`npm run build -w server` there). Never try a build in a vault you care about.
 
-`npm run version:bump -- patch` (or `minor`, `major`) writes the version everywhere it stands. A release is a tag equal to that version, on the commit that carries it.
+`npm run version:bump -- patch` (or `minor`, `major`) writes the version everywhere it stands. Merging that into `main` is the release: GitHub builds and signs the three files, and tags the commit with the version. A merge without a new version releases nothing.
 
 </details>
 

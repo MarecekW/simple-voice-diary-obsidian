@@ -1,17 +1,56 @@
 name: Release
 
-# Obsidian takes the three files from the release whose tag is the version.
+# A version merged into main that has no release yet becomes one. Obsidian takes the three
+# files from the release whose tag is the version, without a "v".
 
 on:
   push:
-    tags: ["[0-9]+.[0-9]+.[0-9]+"]
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false # never cut a release short half-way
+  queue: max # nor drop a waiting one when the next merge comes
 
 permissions:
   contents: read
 
 jobs:
+  detect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      release: ${{ steps.version.outputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: version
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version manifest.json)
+          released=$(gh release list --exclude-drafts --limit 1000 --json tagName --jq "any(.[]; .tagName == \"$version\")")
+          if [ "$released" = true ]; then
+            echo "$version is released already"
+            exit 0
+          fi
+          # A release keeps the commit of a tag that is already there, whatever it was built from.
+          tagged=$(git ls-remote origin "refs/tags/$version" "refs/tags/$version^{}" | tail -n 1 | cut -f1)
+          if [ -n "$tagged" ] && [ "$tagged" != "$GITHUB_SHA" ]; then
+            echo "::error::The tag $version is on another commit: $tagged"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "release=true" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
   # Runs everybody's packages, so it may only read: signing and releasing are for the next job.
   build:
+    needs: detect
+    if: needs.detect.outputs.release == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -23,8 +62,6 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run check
-      - name: The tag is the version
-        run: test "$GITHUB_REF_NAME" = "$(node -p 'require("./manifest.json").version')"
       - uses: actions/upload-artifact@v6
         with:
           name: plugin
@@ -35,7 +72,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: build
+    needs: [detect, build]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -53,7 +90,8 @@ jobs:
             main.js
             styles.css
             manifest.json
-      - run: gh release create "$GITHUB_REF_NAME" main.js styles.css manifest.json --title "$GITHUB_REF_NAME" --generate-notes
+      - run: gh release create "$VERSION" main.js styles.css manifest.json --target "$GITHUB_SHA" --title "$VERSION" --generate-notes
         env:
+          VERSION: ${{ needs.detect.outputs.version }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
